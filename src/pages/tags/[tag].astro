@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  const tags = [...new Set(posts.flatMap(p => p.data.tags))];
+  return tags.map(tag => ({
+    params: { tag },
+    props: {
+      posts: posts.filter(p => p.data.tags.includes(tag)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()),
+    },
+  }));
+}
+
+const { tag } = Astro.params;
+const { posts } = Astro.props;
+const breadcrumbs = [{ name: 'Blog', url: '/blog' }, { name: `#${tag}`, url: `/tags/${tag}` }];
+---
+
+<BaseLayout title={`Posts tagged "${tag}" — Dev Insights`} description={`All posts about ${tag} on Dev Insights.`} breadcrumbs={breadcrumbs}>
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+    <h1 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mb-8">
+      <span class="text-indigo-600 dark:text-indigo-400">#</span>{tag}
+    </h1>
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {posts.map(post => (
+        <PostCard
+          title={post.data.title}
+          description={post.data.description}
+          pubDate={post.data.pubDate}
+          tags={post.data.tags}
+          slug={post.id}
+        />
+      ))}
+    </div>
+    <div class="mt-10">
+      <a href="/blog" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">← Back to all posts</a>
+    </div>
+  </section>
+</BaseLayout>

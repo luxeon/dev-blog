@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const breadcrumbs = [{ name: 'About', url: '/about' }];
+---
+
+<BaseLayout title="About — Dev Insights" description="About Dmytro Shvechikov, software engineer and author of Dev Insights." breadcrumbs={breadcrumbs}>
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+    <h1 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mb-8">About</h1>
+
+    <div class="flex flex-col sm:flex-row items-start gap-8 mb-12">
+      <!-- Photo placeholder -->
+      <div class="w-32 h-32 rounded-2xl bg-indigo-100 dark:bg-indigo-900/50 flex items-center justify-center text-indigo-600 dark:text-indigo-400 text-4xl font-bold shrink-0">
+        DS
+      </div>
+      <div>
+        <h2 class="text-2xl font-semibold text-slate-900 dark:text-white mb-3">Dmytro Shvechikov</h2>
+        <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-lg">
+          Software Engineer passionate about building things, sharing career insights, and helping developers grow.
+          I've been writing code professionally for years and have navigated the messy, rewarding, sometimes confusing path of a tech career.
+        </p>
+        <div class="flex gap-4 mt-4">
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">GitHub</a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">LinkedIn</a>
+          <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">Twitter</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="space-y-8">
+      <div>
+        <h2 class="text-2xl font-semibold text-slate-900 dark:text-white mb-4">What I Write About</h2>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="p-5 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+            <h3 class="font-semibold text-slate-900 dark:text-white mb-2">🎯 Career Growth</h3>
+            <p class="text-slate-600 dark:text-slate-300 text-sm">Navigating promotions, choosing between IC and management, building a career you actually want.</p>
+          </div>
+          <div class="p-5 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+            <h3 class="font-semibold text-slate-900 dark:text-white mb-2">🧠 Engineering Culture</h3>
+            <p class="text-slate-600 dark:text-slate-300 text-sm">Code reviews, team dynamics, communication, and the human side of software development.</p>
+          </div>
+          <div class="p-5 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+            <h3 class="font-semibold text-slate-900 dark:text-white mb-2">⚡ Productivity</h3>
+            <p class="text-slate-600 dark:text-slate-300 text-sm">Working smarter, not harder. Tools, habits, and mental models that make a difference.</p>
+          </div>
+          <div class="p-5 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+            <h3 class="font-semibold text-slate-900 dark:text-white mb-2">🏗️ Technical Depth</h3>
+            <p class="text-slate-600 dark:text-slate-300 text-sm">Architecture, DevOps, and the craft of building reliable software at scale.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Person JSON-LD -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Dmytro Shvechikov",
+    "jobTitle": "Software Engineer",
+    "url": "https://example.com/about",
+    "sameAs": [
+      "https://github.com",
+      "https://linkedin.com",
+      "https://twitter.com",
+    ],
+  })} />
+</BaseLayout>

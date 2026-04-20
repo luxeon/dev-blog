@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import Pagination from '../../components/Pagination.astro';
+import { getCollection } from 'astro:content';
+
+const POSTS_PER_PAGE = 6;
+
+const allPosts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const totalPages = Math.ceil(allPosts.length / POSTS_PER_PAGE);
+const currentPage = 1;
+const posts = allPosts.slice(0, POSTS_PER_PAGE);
+
+const prevUrl = undefined;
+const nextUrl = totalPages > 1 ? '/blog/2' : undefined;
+
+const breadcrumbs = [{ name: 'Blog', url: '/blog' }];
+---
+
+<BaseLayout title="Blog — Dev Insights" description="All posts about software engineering careers, productivity, and growth." breadcrumbs={breadcrumbs}>
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+    <h1 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mb-8">Blog</h1>
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {posts.map(post => (
+        <PostCard
+          title={post.data.title}
+          description={post.data.description}
+          pubDate={post.data.pubDate}
+          tags={post.data.tags}
+          slug={post.id}
+        />
+      ))}
+    </div>
+    <Pagination prevUrl={prevUrl} nextUrl={nextUrl} currentPage={currentPage} totalPages={totalPages} />
+  </section>
+</BaseLayout>
